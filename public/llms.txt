@@ -1,0 +1,32 @@
+# AHMAD SHABBIR (NULL ROUTE)
+
+> Ahmad Shabbir, also known as Ahmed Sidhu, is a Full-Stack Web Developer & UI/UX Designer based in Pakistan. He builds fast web apps and browser-based tools and is the founder of NULL ROUTE. He is open to freelance engineering, product design collaborations and full-time roles.
+
+This is his current portfolio. Older versions of this site described a different role; this file reflects his current work.
+
+## Main pages
+
+- [Portfolio home](https://ahmedsidhu.vercel.app/): About, selected work, process and contact.
+- [PDF & Image Compressor](https://ahmedsidhu.vercel.app/tools/pdf-compressor): Compress a PDF or image to a file size you choose, in the browser. Files are never uploaded.
+- [NADRA / PPSC Photo Studio](https://ahmedsidhu.vercel.app/tools/photo-studio): Crop a portrait to the exact pixel size and KB limit an application form asks for, in the browser.
+
+## Projects
+
+- [Kibi](https://kibipdfcompresser.vercel.app/): Client-side image and PDF compressor to an exact file size.
+- [Atmos Pro](https://github.com/nullroute007/atmos-pro): Frosted-glass weather and telemetry dashboard with an interactive 3D globe.
+- [UFUQ](https://github.com/nullroute007/weather-app): Hyper-local weather PWA with a live air-quality radar and bilingual telemetry.
+- [GhostOS](https://github.com/nullroute007/ghost-os): A web operating system in the browser with a window manager and virtual file system.
+- [ClipDash](https://github.com/nullroute007/clipdash): Video and audio downloader for several platforms.
+- [This portfolio](https://github.com/nullroute007/my-portfolio): Next.js 15, TypeScript, Tailwind CSS and GSAP.
+
+## Profiles and contact
+
+- [GitHub](https://github.com/nullroute007)
+- [LinkedIn](https://www.linkedin.com/in/ahmadsidhu7/)
+- [Instagram](https://www.instagram.com/nullroute_0/)
+- [TikTok](https://www.tiktok.com/@nullroute4)
+- Email: ahmedsidhu97@gmail.com
+
+## Optional
+
+- [Sitemap](https://ahmedsidhu.vercel.app/sitemap.xml)

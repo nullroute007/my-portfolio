@@ -58,17 +58,33 @@ export const metadata: Metadata = {
   },
 };
 
-// Structured data so search engines understand who the site is about.
-const personJsonLd = {
+// Structured data: tells search engines the site name and who the person is.
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  jobTitle: siteConfig.role,
-  url: siteConfig.url,
-  email: siteConfig.email,
-  address: { "@type": "PostalAddress", addressCountry: "PK" },
-  worksFor: { "@type": "Organization", name: siteConfig.brand },
-  sameAs: activeSocials.map((s) => s.href),
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      alternateName: [...siteConfig.alternateNames],
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      alternateName: [...siteConfig.alternateNames],
+      jobTitle: siteConfig.role,
+      description: siteConfig.description,
+      url: siteConfig.url,
+      image: `${siteConfig.url}/images/hero-portrait.jpg`,
+      email: siteConfig.email,
+      address: { "@type": "PostalAddress", addressCountry: "PK" },
+      worksFor: { "@type": "Organization", name: siteConfig.brand },
+      sameAs: activeSocials.map((s) => s.href),
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -77,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body id="top">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <div className="film-grain" aria-hidden="true" />
         <SmoothScroll />
