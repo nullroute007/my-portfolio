@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@theme {
+  /* Colors: monochrome editorial palette */
+  --color-obsidian: #09090a;
+  --color-elevated: #101011;
+  --color-glass: rgb(16 16 17 / 0.72);
+  --color-ink: #f5f5f0;
+  --color-slate: #888888;
+  --color-faint: #4a4a48;
+  --color-signal: #e2e2dc;
+  --color-live: #22c55e;
+   /* Neon lime accent (leandropuca.it style) and a teal secondary. */
+  --color-accent: #d6ff2e;
+  --color-teal: #5cc8b8;
+
+  /* Fonts (wired in layout.tsx via next/font) */
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Fluid type scale: larger, tighter display type */
+  --text-hero: clamp(3.25rem, 9vw, 9rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.045em;
+  --text-h2: clamp(2.25rem, 5vw, 4.75rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.75rem, 3.6vw, 3.25rem);
+  --text-h3--line-height: 1.08;
+  --text-h3--letter-spacing: -0.03em;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.625rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.015em;
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.005em;
+  --text-meta: clamp(0.75rem, 0.85vw, 0.8125rem);
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.04em;
+
+  /* Breakpoints */
+  --breakpoint-md: 768px;
+  --breakpoint-xl: 1280px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+:root {
+  --gutter: 1.25rem;
+  --col-gap: 1rem;
+  --section-pad: clamp(6rem, 12vw, 11rem);
+  --header-h: 72px;
+  color-scheme: dark;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 2rem; --col-gap: 1.25rem; }
+}
+@media (min-width: 1280px) {
+  :root { --gutter: 3rem; --col-gap: 1.5rem; }
+}
+
+html {
+  background: var(--color-obsidian);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: var(--color-obsidian);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { max-width: 62ch; text-wrap: pretty; }
+::selection { background: var(--color-accent); color: var(--color-obsidian); }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 12-column Swiss grid container */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (min-width: 768px) { .swiss-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .swiss-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+/* Film grain: CSS steps() on a GPU layer, no JS loop */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("/assets/noise-128x128.png");
+  background-repeat: repeat;
+  will-change: transform;
+  animation: grainShift 0.24s steps(3) infinite;
+}
+@keyframes grainShift {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(-32px, 16px, 0); }
+  66% { transform: translate3d(24px, -28px, 0); }
+  100% { transform: translate3d(-16px, -12px, 0); }
+}
+
+/* Custom cursor: hide the native one only when the custom cursor is live */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: auto !important;
+}
+
+/* Hero scroll cue */
+.scroll-cue {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--color-hairline);
+  overflow: hidden;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: translateX(-100%);
+  animation: cue 2s var(--ease-in-out-expo) infinite;
+}
+@keyframes cue {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain { animation: none; }
+  .scroll-cue::after { animation: none; transform: none; opacity: 0.5; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Scroll progress line (CSS scroll-driven; stays hidden where unsupported) */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 55;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress {
+  to { transform: scaleX(1); }
+}
+
+/* Marquee band */
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .scroll-progress { animation: none !important; }
+}
