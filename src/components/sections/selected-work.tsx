@@ -9,8 +9,8 @@ import { loadGsap } from "@/lib/gsap";
 import { cn, pad2 } from "@/lib/utils";
 
 const FINE = "(hover: hover) and (pointer: fine)";
-const STAGE_W = 320;
 const STAGE_H = 200;
+const INITIAL_COUNT = 8;
 
 type Quick = {
   x: (v: number) => unknown;
@@ -70,11 +70,19 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<number | null>(null);
   const [last, setLast] = useState(0);
   const [drawer, setDrawer] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [seen, setSeen] = useState<Record<number, true>>({});
 
   const stageRef = useRef<HTMLDivElement>(null);
   const quick = useRef<Quick | null>(null);
   const lastX = useRef(0);
   const settle = useRef<number | undefined>(undefined);
+
+  const shown = expanded ? projects : projects.slice(0, INITIAL_COUNT);
+  const hiddenCount = projects.length - shown.length;
+  const canToggle = projects.length > INITIAL_COUNT;
+
+  const markSeen = (i: number) => setSeen((s) => (s[i] ? s : { ...s, [i]: true }));
 
   // Floating preview card follows the pointer with inertia (mouse devices only).
   useEffect(() => {
@@ -98,6 +106,11 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
     };
   }, []);
 
+  // The list height changes when it expands or collapses, so scroll triggers below it must be re-measured.
+  useEffect(() => {
+    loadGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+  }, [expanded]);
+
   const onMove = (e: React.PointerEvent) => {
     const q = quick.current;
     if (e.pointerType !== "mouse" || !q) return;
@@ -118,6 +131,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
     }
     setActive(i);
     setLast(i);
+    markSeen(i);
   };
 
   const closeDrawer = useCallback(() => setDrawer(null), []);
@@ -142,11 +156,13 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
           onPointerLeave={() => setActive(null)}
           className="border-t border-hairline-soft"
         >
-          {projects.map((p, i) => (
+          {shown.map((p, i) => (
             <li
               key={p.slug}
+              style={i >= INITIAL_COUNT ? { animationDelay: `${(i - INITIAL_COUNT) * 40}ms` } : undefined}
               className={cn(
                 "border-b border-hairline-soft transition-opacity duration-300",
+                i >= INITIAL_COUNT && "rise-in",
                 active !== null && active !== i && "opacity-35",
               )}
             >
@@ -158,6 +174,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
                 onFocus={() => {
                   setActive(i);
                   setLast(i);
+                  markSeen(i);
                 }}
                 onBlur={() => setActive(null)}
                 style={{ paddingBlock: "clamp(1.5rem, 2.5vw, 2.25rem)" }}
@@ -186,18 +203,31 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
           ))}
         </ul>
 
-        <a
-          href={socials.github.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="magnetic"
-          className="mt-10 inline-block font-mono text-meta text-slate transition-colors hover:text-accent"
-        >
-          All repositories on GitHub ↗
-        </a>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-meta text-slate">
+          {canToggle && (
+            <button
+              type="button"
+              data-cursor="magnetic"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((v) => !v)}
+              className="rounded-full border border-hairline px-5 py-2 text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              {expanded ? "Show fewer ↑" : `Show all ${projects.length} projects ↓ (+${hiddenCount})`}
+            </button>
+          )}
+          <a
+            href={socials.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="magnetic"
+            className="transition-colors hover:text-accent"
+          >
+            All repositories on GitHub ↗
+          </a>
+        </div>
       </SectionShell>
 
-      {/* Floating preview card. All previews stay mounted, so sweeping rows never waits on the network. */}
+      {/* Floating preview card. Pictures load only after a project has been hovered once. */}
       <div
         ref={stageRef}
         aria-hidden="true"
@@ -206,7 +236,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
           active === null ? "scale-90 opacity-0" : "scale-100 opacity-100",
         )}
       >
-        {projects.map((p, i) => (
+        {shown.map((p, i) => (
           <div
             key={p.slug}
             className={cn(
@@ -230,12 +260,12 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
               </div>
               <span className="text-h3 font-semibold leading-none">{p.name}</span>
             </div>
-            <PreviewImg project={p} />
+            {(active === i || seen[i]) && <PreviewImg project={p} />}
           </div>
         ))}
       </div>
 
-      <CaseDrawer project={drawer === null ? null : (projects[drawer] ?? null)} onClose={closeDrawer} />
+      <CaseDrawer project={drawer === null ? null : (shown[drawer] ?? null)} onClose={closeDrawer} />
     </>
   );
 }

@@ -8,6 +8,7 @@ function refresh() {
   revalidateTag("github-tools");
   revalidatePath("/");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
 }
 
 /** GitHub webhook: verifies the HMAC signature, then refreshes the cached repository data. */
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true, revalidated: true });
 }
 
-/** Scheduled refresh. Vercel Cron calls this with `Authorization: Bearer <CRON_SECRET>`. */
+/** Scheduled refresh. Vercel Cron and the GitHub Action call this with `Authorization: Bearer <CRON_SECRET>`. */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: "Cron not configured." }, { status: 503 });
