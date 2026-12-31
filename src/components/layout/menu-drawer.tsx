@@ -12,7 +12,10 @@ type Props = { open: boolean; onClose: () => void };
 function lockScroll(lock: boolean) {
   document.body.style.overflow = lock ? "hidden" : "";
   const lenis = getLenis();
-  if (lenis) (lock ? lenis.stop() : lenis.start());
+  if (lenis) {
+    if (lock) lenis.stop();
+    else lenis.start();
+  }
 }
 
 export function MenuDrawer({ open, onClose }: Props) {
@@ -103,10 +106,11 @@ export function MenuDrawer({ open, onClose }: Props) {
       style={{ clipPath: "inset(0% 0% 100% 0%)", visibility: "hidden" }}
     >
       <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-hairline px-[var(--gutter)]">
-        <span className="font-medium tracking-tight">{siteConfig.name}</span>
+        <span className="font-semibold uppercase tracking-tight">{siteConfig.name}</span>
         <button
           ref={closeRef}
           type="button"
+          data-cursor="magnetic"
           onClick={onClose}
           className="rounded-full border border-hairline px-4 py-1.5 font-mono text-meta text-ink transition-colors hover:bg-signal hover:text-obsidian"
         >
@@ -123,15 +127,15 @@ export function MenuDrawer({ open, onClose }: Props) {
                   data-drawer-item
                   href={item.href}
                   onClick={go(item.href)}
-                  className="group flex items-baseline gap-6 py-[clamp(1rem,2.4vw,1.75rem)] md:gap-10"
+                  className="group flex items-baseline gap-6 py-[clamp(0.75rem,1.8vw,1.5rem)] md:gap-10"
                 >
                   <span className="w-8 font-mono text-meta tabular text-slate">{item.index}</span>
-                  <span className="text-hero font-medium transition-transform duration-500 ease-out-expo group-hover:translate-x-4">
+                  <span className="text-[clamp(2.25rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.04em] transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-4 group-hover:text-accent">
                     {item.label}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="ml-auto font-mono text-slate transition-colors group-hover:text-ink"
+                    className="ml-auto font-mono text-slate transition-colors group-hover:text-accent"
                   >
                     →
                   </span>

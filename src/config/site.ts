@@ -31,7 +31,8 @@ export const siteConfig = {
     { index: "02", label: "About", href: "#about" },
     { index: "03", label: "Live Tools", href: "#tools" },
     { index: "04", label: "Process", href: "#process" },
-    { index: "05", label: "Contact", href: "#contact" },
+    { index: "05", label: "Skills", href: "#skills" },
+    { index: "06", label: "Contact", href: "#contact" },
   ],
 } as const;
 

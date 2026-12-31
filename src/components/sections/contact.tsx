@@ -6,7 +6,7 @@ import { ContactForm } from "./contact-form";
 
 export function Contact() {
   return (
-    <SectionShell id="contact" index="05" label="Contact" title="Let's build something *fast*">
+    <SectionShell id="contact" index="06" label="Contact" title="Let's build something *fast*">
       <p className="-mt-6 mb-12 text-lead text-slate">
         Open to freelance engineering, product design collaborations, and full-time roles. Feel free to
         connect or send a message directly.

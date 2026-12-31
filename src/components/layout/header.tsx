@@ -7,7 +7,8 @@ import { ClockPkt } from "@/components/ui/clock-pkt";
 import { ScrambleText } from "@/components/ui/scramble-text";
 import { MenuDrawer } from "./menu-drawer";
 
-const INLINE_LINKS = siteConfig.nav.filter((n) => n.label !== "About");
+// About and Skills live in the menu only, so the header bar stays uncluttered.
+const INLINE_LINKS = siteConfig.nav.filter((n) => n.label !== "About" && n.label !== "Skills");
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);

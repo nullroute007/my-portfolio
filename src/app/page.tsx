@@ -7,6 +7,7 @@ import { LiveTools } from "@/components/sections/live-tools";
 import { Marquee } from "@/components/sections/marquee";
 import { Process } from "@/components/sections/process";
 import { SelectedWork } from "@/components/sections/selected-work";
+import { Skills } from "@/components/sections/skills";
 import { tools } from "@/constants/tools";
 import { getProjects, latestPush } from "@/lib/github";
 import { getRepoTools } from "@/lib/live-tools";
@@ -39,6 +40,7 @@ export default async function Home() {
         />
         <LiveTools repoTools={repoTools} />
         <Process />
+        <Skills />
         <Contact />
       </main>
       <Footer />
